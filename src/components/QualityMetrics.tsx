@@ -6,23 +6,7 @@ interface QualityMetricsProps {
 }
 
 export default function QualityMetrics({ metrics }: QualityMetricsProps) {
-  const items = [
-    {
-      label: 'VCF Parsing',
-      ok: metrics.vcf_parsing_success,
-      detail: metrics.vcf_parsing_success ? 'Success' : 'Failed',
-    },
-    {
-      label: 'Genes Detected',
-      ok: metrics.genes_detected > 0,
-      detail: String(metrics.genes_detected),
-    },
-    {
-      label: 'LLM Analysis',
-      ok: metrics.llm_success,
-      detail: metrics.llm_success ? 'Success' : 'Fallback',
-    },
-  ];
+  const hasNoMissing = metrics.missing_annotations.length === 0;
 
   return (
     <motion.div
@@ -35,23 +19,37 @@ export default function QualityMetrics({ metrics }: QualityMetricsProps) {
         Quality Metrics
       </h2>
       <div className="flex flex-wrap gap-3">
-        {items.map((item) => (
-          <div
-            key={item.label}
-            className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${
-              item.ok
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+        <div
+          className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${
+            metrics.vcf_parsing_success
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+              : 'border-red-500/30 bg-red-500/10 text-red-300'
+          }`}
+        >
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              metrics.vcf_parsing_success ? 'bg-emerald-400' : 'bg-red-400'
             }`}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                item.ok ? 'bg-emerald-400' : 'bg-amber-400'
-              }`}
-            />
-            {item.label}: {item.detail}
-          </div>
-        ))}
+          />
+          VCF Parsing: {metrics.vcf_parsing_success ? 'Success' : 'Failed'}
+        </div>
+
+        <div
+          className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${
+            hasNoMissing
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+              : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+          }`}
+        >
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              hasNoMissing ? 'bg-emerald-400' : 'bg-amber-400'
+            }`}
+          />
+          {hasNoMissing
+            ? 'All Genes Annotated'
+            : `Missing: ${metrics.missing_annotations.join(', ')}`}
+        </div>
       </div>
     </motion.div>
   );

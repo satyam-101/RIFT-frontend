@@ -1,7 +1,8 @@
 export interface DetectedVariant {
   rsid: string;
   gene: string;
-  star: string;
+  allele: string;
+  effect: string;
 }
 
 export interface RiskAssessment {
@@ -18,21 +19,19 @@ export interface PharmacogenomicProfile {
 }
 
 export interface ClinicalRecommendation {
-  guideline_source: string;
-  recommendation_text: string;
+  dose_adjustment: string;
+  note: string;
 }
 
 export interface LlmExplanation {
   summary: string;
   mechanism: string;
-  clinical_impact: string;
-  success: boolean;
+  citations: string[];
 }
 
 export interface QualityMetricsData {
   vcf_parsing_success: boolean;
-  genes_detected: number;
-  llm_success: boolean;
+  missing_annotations: string[];
 }
 
 export interface AnalyzeResponse {
@@ -48,4 +47,28 @@ export interface AnalyzeResponse {
 
 export interface ApiError {
   error: string;
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface ChatContext {
+  patient_id: string;
+  drug: string;
+  primary_gene: string;
+  diplotype: string;
+  phenotype: string;
+  risk_label: string;
+  severity: string;
+  confidence_score: number;
+  dose_adjustment: string;
+  note: string;
+  detected_variants: string;
+}
+
+export interface ChatResponse {
+  reply: string;
+  success: boolean;
 }
